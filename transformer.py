@@ -31,7 +31,7 @@ class Transformer(nn.Module):
     def project(self, tensors):
         return self.linear(tensors)
     
-    def forward(self,src_ids,tar_ids):
+    def forward(self,src_ids,tar_ids): # (B, L, D) -> (B, L, size)
        # 训练时同时也训练嵌入向量
        # output: logits
        h,mask_src = self.encode(src_ids)

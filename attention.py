@@ -44,13 +44,13 @@ class MultiHeadAttention(nn.Module):
         return self.W_O(attention(Q,K,V,msk,causal).transpose(1,2).reshape(B,-1,D))
 
 # causal = True
-class CausalMaskedAttention(nn.Module):
+class CausalMaskedAttention(nn.Module): # (B, L, D) -> (B, L, D)
     def __init__(self):
         super().__init__()
          # 同时处理 HEADS 头
-        self.W_Q = nn.Linear(D,D) # XW_Q (S, D) * (D, D)
-        self.W_K = nn.Linear(D,D) # XW_K (S, D) * (D, D)
-        self.W_V = nn.Linear(D,D) # XW_V (S, D) * (D, D)
+        self.W_Q = nn.Linear(D,D) # XW_Q (L, D) * (D, D)
+        self.W_K = nn.Linear(D,D) # XW_K (L, D) * (D, D)
+        self.W_V = nn.Linear(D,D) # XW_V (L, D) * (D, D)
         self.W_O = nn.Linear(D,D) 
     
     def forward(self,X_Q,X_K,X_V,msk,causal=True):
